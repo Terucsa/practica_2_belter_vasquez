@@ -1,0 +1,57 @@
+{
+	"info": {
+		"_postman_id": "209ac894-639e-4d42-9296-d36a04ea162e",
+		"name": "Practica2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "45052794",
+		"_collection_link": "https://beltervasquez.postman.co/workspace/Belter-Vasquez's-Workspace~1ccced27-1cb0-46ea-8a79-1ec59425a3c9/collection/45052794-209ac894-639e-4d42-9296-d36a04ea162e?action=share&source=collection_link&creator=45052794"
+	},
+	"item": [
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/auth",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"auth"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/clientes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"clientes"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

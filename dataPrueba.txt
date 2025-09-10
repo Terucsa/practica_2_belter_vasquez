@@ -1,0 +1,25 @@
+//Me imagino que para el tema de validación usted usara otro usuario
+Este json esta bueno para que lo pruebe ingeniero
+{
+  "primerNombre": "GabrielaAndrea",
+  "segundoNombre": "Nicole",
+  "primerApellido": "Perez",
+  "segundoApellido": "Martinez",
+  "nit": "3456789-0",
+  "email": "gabriela.perez@example.com",
+  "direcciones": [
+    "Avenida Petapa 3-21, Zona 12",
+    "4a. Calle 10-55, Zona 14"
+  ],
+  "telefonos": [
+    "+50288990011",
+    "+50299001122"
+  ]
+}
+
+//usuario de prueba
+
+{
+  "email": "beltervasquez@gmail.com",
+  "password": "123456"
+}

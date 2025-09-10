@@ -1,8 +1,8 @@
-import { getDb } from '../configs/mongodb.config.js';
+import Client from '../models/cliente.model.js';
 
 const getClientes = async () => {
-  const db = getDb();
-  const clientes = await db.collection('clientes').find().toArray();
+  const clientes = await Client.find();
+  console.log(clientes);
   if (!clientes){
     const error = new Error('DATA_NOT_FOUND');
     error.code('DATA_NOT_FOUND');
@@ -13,9 +13,7 @@ const getClientes = async () => {
 }
 
 const postCliente = async (data) => {
-  const db = getDb();
-  console.log(data);
-  const cliente = await db.collection('clientes').findOne({nit: data.nit});
+  const cliente = await Client.findOne({nit: data.nit});
 
   if (cliente){
     const error = new Error('AUTH_ERROR');
@@ -23,7 +21,7 @@ const postCliente = async (data) => {
     throw error;
   }
   
-  const nuevoCliente = await db.collection('clientes').insertOne(data);
+  const nuevoCliente = await Client.insertOne(data);
   
   return nuevoCliente.insertedId;
 }

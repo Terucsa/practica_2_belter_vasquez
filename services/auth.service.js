@@ -1,10 +1,8 @@
-import { getDb } from '../configs/mongodb.config.js';
-import { issueAccessToken } from '../helpers/auth.helper.js'
+import { issueAccessToken } from '../helpers/auth.helper.js';
+import User from '../models/usuario.model.js';
 
 const login = async (data) => {
-  const db = getDb();
-  console.log(data)
-  const usuarioValido = await db.collection('usuarios').findOne({email: data.email, password: data.password});
+  const usuarioValido = await User.findOne({email: data.email, password: data.password});
 
   if (!usuarioValido){
     const error = new Error('AUTH_ERROR');
