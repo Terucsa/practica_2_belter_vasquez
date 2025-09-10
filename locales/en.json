@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "auth_error": "Authentication error",
+    "data_not_found": "Data not found",
+    "client_already_exists": "Client already exists",
+    "internal_server_error": "Internal server error"
+  },
+  "success": {
+    "client_saved": "Client saved successfully",
+    "clients_obtained_successfully": "Clients obtained successfully"
+  }
+}

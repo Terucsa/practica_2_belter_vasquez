@@ -19,7 +19,6 @@ const loginHandler = async (req, res) => {
     }
 
     const token = await login(data);
-    console.log('token',token)
     
     res.status(200).json(responseSuccess("success", token));
   } catch (error) {

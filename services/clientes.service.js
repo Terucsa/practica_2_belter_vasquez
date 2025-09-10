@@ -2,7 +2,6 @@ import Client from '../models/cliente.model.js';
 
 const getClientes = async () => {
   const clientes = await Client.find();
-  console.log(clientes);
   if (!clientes){
     const error = new Error('DATA_NOT_FOUND');
     error.code('DATA_NOT_FOUND');

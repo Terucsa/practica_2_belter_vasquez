@@ -17,14 +17,14 @@ const schemaCliente = joi.object({
 const getClientesHandler = async (req, res) => {
   try{
     const clientes = await getClientes();
-    res.status(200).json(responseSuccess("Clientes obtenidos exitosamente",clientes));
+    res.status(200).json(responseSuccess(res.__('success.clients_obtained_successfully'), clientes));
   } catch (error) {
     let errorCode = 500;
-    let errorMessage = 'INTERNAL_SERVER_ERROR';
+    let errorMessage =  res.__('errors.internal_server_error');
     switch(error.code){
       case 'DATA_NOT_FOUND':
         errorCode = 404;
-        errorMessage = error.code;
+        errorMessage =  res.__('errors.client_already_exists');
         break;
     }
 
@@ -42,18 +42,17 @@ const postClienteHandler = async (req, res) => {
     if(error){
       return res.status(400).json(responseError(error.details.map(e => e.message)));
     }
-    console.log(valueData);
     const clienteId = await postCliente(valueData);
     
-    res.status(201).json(responseSuccess("cliente guardado", clienteId));
+    res.status(201).json(responseSuccess(res.__('success.client_saved'), clienteId));
 
   } catch (error) {
     let errorCode = 500;
-    let errorMessage = 'INTERNAL_SERVER_ERROR';
+    let errorMessage = res.__('errors.internal_server_error');
     switch(error.code){
       case 'DATA_EXISTS':
         errorCode = 409;
-        errorMessage = error.code;
+        errorMessage = res.__('errors.client_already_exists');
         break;
     }
 
